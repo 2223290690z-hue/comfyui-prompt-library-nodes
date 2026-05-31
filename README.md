@@ -9,6 +9,7 @@ This project helps ComfyUI users keep reusable prompt material outside a single 
 - [User Guide](docs/user-guide.md)
 - [Features](docs/features.md)
 - [Example Workflow](docs/example-workflow.md)
+- [AI-Assisted Library Building](docs/ai-assisted-library-building.md)
 - [Prompt Library Schema](docs/library-schema.md)
 - [Release Checklist](docs/release-checklist.md)
 - [Security Policy](SECURITY.md)
