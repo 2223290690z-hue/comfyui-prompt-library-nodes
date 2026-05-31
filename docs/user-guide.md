@@ -20,6 +20,8 @@ If installation worked, the node search menu will include:
 - `Negative Prompt Source`
 - `Prompt Aspect Latent Router`
 
+For a detailed explanation of every widget, helper button, and output, see [Node Reference](node-reference.md).
+
 ## 2. Start With The Demo Library
 
 The repository ships with a public-safe demo library:
@@ -157,4 +159,3 @@ prompts-backup-*.json
 ### I See Missing LoRA Choices
 
 LoRA names come from ComfyUI's model folder registry. Confirm your LoRA files are in a ComfyUI-recognized LoRA folder.
-
