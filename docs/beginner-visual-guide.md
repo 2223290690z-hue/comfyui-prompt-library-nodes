@@ -46,6 +46,14 @@ Use this shape:
 
 If you already know a basic ComfyUI text-to-image workflow, this node replaces the big positive prompt text box.
 
+## Screenshot Walkthroughs
+
+![Prompt Library Panel](images/prompt-panel-en.png)
+
+![LoRA Switchboard](images/lora-switchboard-en.png)
+
+![Aspect Routing And Sampling Path](images/aspect-routing-en.png)
+
 ## Unified T2I Prompt Source v2
 
 This is the main beginner node.

@@ -6,6 +6,7 @@ This project helps ComfyUI users keep reusable prompt material outside a single 
 
 ## Documentation
 
+- [中文文档](docs/zh/README.md)
 - [User Guide](docs/user-guide.md)
 - [Beginner Visual Guide](docs/beginner-visual-guide.md)
 - [Node Reference](docs/node-reference.md)
