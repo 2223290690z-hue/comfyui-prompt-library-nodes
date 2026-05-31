@@ -2,6 +2,39 @@
 
 The prompt library is a UTF-8 JSON file containing an array of objects.
 
+The default demo library lives at:
+
+```text
+examples/sample-library.json
+```
+
+Production exports can be placed in:
+
+```text
+exports/
+```
+
+Files named `prompts-backup-*.json` in `exports/` are loaded newest first.
+
+## Recognized Folders
+
+The current nodes recognize these folder/category names:
+
+| Folder | Meaning |
+| --- | --- |
+| `\u89d2\u8272` | Role / character |
+| `\u670d\u88c5` | Clothing |
+| `\u5957\u88c5\u5206\u7c7b` | Outfit set |
+| `\u5916\u89c2` | Appearance |
+| `\u52a8\u4f5c\u59ff\u52bf` | Pose / action |
+| `\u73af\u5883\u573a\u666f` | Scene / environment |
+| `\u89c6\u89d2\u955c\u5934` | Camera / framing |
+| `\u9053\u5177\u7269\u4ef6` | Prop / object |
+| `\u6253\u5149` | Lighting |
+| `\u8d1f\u9762\u8bcd`, `\u8d1f\u9762`, `negative`, `Negative` | Negative prompt terms |
+
+The escaped names above are normal JSON Unicode escapes. They render as Chinese category names when loaded.
+
 ## Item Fields
 
 `id`
@@ -18,21 +51,7 @@ Prompt text inserted when the item is selected.
 
 `folder`
 
-Category name. The current nodes recognize these categories:
-
-- `角色`
-- `服装`
-- `套装分类`
-- `外观`
-- `动作姿势`
-- `环境场景`
-- `视角镜头`
-- `道具物件`
-- `打光`
-- `负面词`
-- `负面`
-- `negative`
-- `Negative`
+Category name used for dropdown grouping.
 
 `pinned`
 
@@ -57,7 +76,7 @@ Optional array on role items. Each outfit has:
   "id": "role-explorer",
   "title": "Explorer",
   "content": "adult explorer, practical travel jacket, canvas backpack",
-  "folder": "角色",
+  "folder": "\u89d2\u8272",
   "pinned": true,
   "tags": ["demo", "character"],
   "outfits": [

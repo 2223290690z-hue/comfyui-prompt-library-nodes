@@ -4,6 +4,16 @@ Structured prompt-library and LoRA workflow nodes for ComfyUI.
 
 This project helps ComfyUI users keep reusable prompt material outside a single workflow graph. It provides nodes for selecting roles, outfits, poses, scenes, camera directions, props, lighting notes, negative prompts, and LoRA metadata from a JSON prompt library.
 
+## Documentation
+
+- [User Guide](docs/user-guide.md)
+- [Features](docs/features.md)
+- [Example Workflow](docs/example-workflow.md)
+- [Prompt Library Schema](docs/library-schema.md)
+- [Release Checklist](docs/release-checklist.md)
+- [Security Policy](SECURITY.md)
+- [Contributing](CONTRIBUTING.md)
+
 ## What It Solves
 
 Large ComfyUI workflows often become hard to share because prompts, LoRA choices, local file paths, and private notes are mixed into the graph. These nodes move reusable prompt material into a portable JSON library so workflows can be cleaner, easier to remix, and easier to package.
@@ -21,7 +31,7 @@ Clone this repository into your ComfyUI custom nodes folder:
 
 ```powershell
 cd ComfyUI\custom_nodes
-git clone https://github.com/YOUR_NAME/comfyui-prompt-library-nodes.git
+git clone https://github.com/2223290690z-hue/comfyui-prompt-library-nodes.git
 ```
 
 Restart ComfyUI.
@@ -40,6 +50,8 @@ exports/
 
 Files named `prompts-backup-*.json` are picked up automatically, newest first.
 
+For a full walkthrough, see [docs/user-guide.md](docs/user-guide.md).
+
 ## Library Format
 
 The library is a JSON array. Each item can include:
@@ -53,6 +65,18 @@ The library is a JSON array. Each item can include:
 - `outfits`
 
 See [examples/sample-library.json](examples/sample-library.json) and [docs/library-schema.md](docs/library-schema.md).
+
+## Basic Workflow Shape
+
+```text
+Unified T2I Prompt Source v2 -> CLIPTextEncode positive
+Negative Prompt Source       -> CLIPTextEncode negative
+CheckpointLoaderSimple       -> sampler model / CLIP / VAE
+Prompt Aspect Latent Router  -> sampler latent_image
+LoRA Switchboard             -> optional model and CLIP patching
+```
+
+See [docs/example-workflow.md](docs/example-workflow.md).
 
 ## Privacy And Redistribution Notes
 
@@ -74,4 +98,3 @@ Early public extraction from a personal ComfyUI workflow. The current focus is m
 ## License
 
 MIT
-
