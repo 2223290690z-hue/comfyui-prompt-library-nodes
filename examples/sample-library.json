@@ -1,0 +1,93 @@
+[
+  {
+    "id": "role-explorer",
+    "title": "Explorer",
+    "content": "adult explorer, practical travel jacket, canvas backpack, calm confident expression",
+    "folder": "\u89d2\u8272",
+    "pinned": true,
+    "tags": ["demo", "character"],
+    "outfits": [
+      {
+        "name": "Field Gear",
+        "content": "weathered field jacket, utility belt, hiking boots",
+        "pinned": true
+      },
+      {
+        "name": "City Casual",
+        "content": "simple coat, dark jeans, comfortable sneakers",
+        "pinned": false
+      }
+    ]
+  },
+  {
+    "id": "role-researcher",
+    "title": "Researcher",
+    "content": "adult researcher, neat short hair, focused expression, notebook in hand",
+    "folder": "\u89d2\u8272",
+    "pinned": false,
+    "tags": ["demo", "character"],
+    "outfits": [
+      {
+        "name": "Lab Coat",
+        "content": "white lab coat, blue shirt, ID badge",
+        "pinned": true
+      }
+    ]
+  },
+  {
+    "id": "appearance-soft-backlight",
+    "title": "Soft Backlight",
+    "content": "soft rim light, gentle highlights, subtle atmospheric glow",
+    "folder": "\u5916\u89c2",
+    "pinned": true,
+    "tags": ["lighting", "demo"]
+  },
+  {
+    "id": "pose-looking-over-map",
+    "title": "Looking Over Map",
+    "content": "standing at a table, looking over a folded map, one hand pointing at a route",
+    "folder": "\u52a8\u4f5c\u59ff\u52bf",
+    "pinned": true,
+    "tags": ["pose", "demo"]
+  },
+  {
+    "id": "scene-observatory",
+    "title": "Old Observatory",
+    "content": "old mountain observatory, brass telescope, shelves of journals, cloudy evening sky",
+    "folder": "\u73af\u5883\u573a\u666f",
+    "pinned": true,
+    "tags": ["scene", "demo"]
+  },
+  {
+    "id": "camera-medium-shot",
+    "title": "Medium Shot",
+    "content": "medium shot, eye-level camera, balanced framing",
+    "folder": "\u89c6\u89d2\u955c\u5934",
+    "pinned": true,
+    "tags": ["camera", "demo"]
+  },
+  {
+    "id": "prop-weathered-map",
+    "title": "Weathered Map",
+    "content": "weathered paper map, handwritten route marks, small compass",
+    "folder": "\u9053\u5177\u7269\u4ef6",
+    "pinned": true,
+    "tags": ["prop", "demo"]
+  },
+  {
+    "id": "lighting-window-light",
+    "title": "Window Light",
+    "content": "soft window light, natural shadows, warm interior highlights",
+    "folder": "\u6253\u5149",
+    "pinned": true,
+    "tags": ["lighting", "demo"]
+  },
+  {
+    "id": "negative-basic",
+    "title": "Basic Cleanup",
+    "content": "low quality, blurry, text, watermark, distorted anatomy, extra fingers",
+    "folder": "\u8d1f\u9762\u8bcd",
+    "pinned": true,
+    "tags": ["negative", "demo"]
+  }
+]
