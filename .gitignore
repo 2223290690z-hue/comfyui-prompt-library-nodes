@@ -2,6 +2,12 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
 
 exports/*.json
 !exports/.gitkeep
@@ -14,8 +20,30 @@ exports/*.json
 *.onnx
 *.sqlite
 *.db
+*.sqlite3
+*.duckdb
 
 output/
 temp/
 models/
+input/
 
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.mp4
+*.mov
+*.webm
+
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+
+*.log
+*.bak
+*.tmp
