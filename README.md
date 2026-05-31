@@ -7,7 +7,9 @@ This project helps ComfyUI users keep reusable prompt material outside a single 
 ## Documentation
 
 - [User Guide](docs/user-guide.md)
+- [Beginner Visual Guide](docs/beginner-visual-guide.md)
 - [Node Reference](docs/node-reference.md)
+- [Annotated Screenshot Prompt](docs/annotated-screenshot-prompt.md)
 - [Features](docs/features.md)
 - [Example Workflow](docs/example-workflow.md)
 - [AI-Assisted Library Building](docs/ai-assisted-library-building.md)
