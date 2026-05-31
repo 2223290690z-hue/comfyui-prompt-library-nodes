@@ -7,12 +7,14 @@ Important: use a real ComfyUI screenshot as the base image. Do not ask an image 
 ## Recommended Workflow
 
 1. Open ComfyUI.
-2. Add one node, such as `Unified T2I Prompt Source v2`.
-3. Zoom so the node is readable.
+2. Import `examples/workflows/beginner-screenshot-workflow.json`.
+3. Zoom into the node or group you want to explain.
 4. Take a screenshot.
 5. Use the screenshot as the reference image.
 6. Ask the image model to add numbered callouts only.
 7. Keep detailed explanations in Markdown below the image.
+
+The screenshot workflow is arranged for teaching. It uses placeholder values and safe demo labels, so it is meant for documentation images instead of direct production rendering.
 
 ## Prompt: Unified T2I Prompt Source v2
 
@@ -122,4 +124,3 @@ Small UI text is hard for image models to render accurately. Numbered callouts a
 ```
 
 Then explain the numbers in Markdown. This keeps the image clean and the explanation accurate.
-

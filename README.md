@@ -12,6 +12,7 @@ This project helps ComfyUI users keep reusable prompt material outside a single 
 - [Annotated Screenshot Prompt](docs/annotated-screenshot-prompt.md)
 - [Features](docs/features.md)
 - [Example Workflow](docs/example-workflow.md)
+- [Beginner Screenshot Workflow](examples/workflows/beginner-screenshot-workflow.json)
 - [AI-Assisted Library Building](docs/ai-assisted-library-building.md)
 - [Prompt Library Schema](docs/library-schema.md)
 - [Release Checklist](docs/release-checklist.md)
@@ -81,6 +82,8 @@ LoRA Switchboard             -> optional model and CLIP patching
 ```
 
 See [docs/example-workflow.md](docs/example-workflow.md).
+
+For documentation screenshots, import [examples/workflows/beginner-screenshot-workflow.json](examples/workflows/beginner-screenshot-workflow.json). It is arranged as a teaching diagram, so it is better for screenshots and labels than for production rendering.
 
 ## Privacy And Redistribution Notes
 

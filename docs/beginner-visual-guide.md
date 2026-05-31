@@ -135,6 +135,14 @@ Read this before generating. It shows what prompt will actually be sent out.
 8. Connect `positive` to positive `CLIPTextEncode`.
 9. Generate normally.
 
+For screenshots or visual tutorials, import:
+
+```text
+examples/workflows/beginner-screenshot-workflow.json
+```
+
+That workflow is laid out like a teaching map. It is easier to screenshot than a normal production workflow.
+
 ## LoRA Switchboard
 
 This node is for users who already use LoRAs.
@@ -231,4 +239,3 @@ Beginners can ignore:
 - advanced metadata outputs
 
 They are useful later, but not required for the first working image.
-

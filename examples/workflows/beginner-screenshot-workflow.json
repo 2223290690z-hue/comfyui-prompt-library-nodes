@@ -1,0 +1,364 @@
+{
+  "id": "beginner-screenshot-workflow",
+  "revision": 0,
+  "last_node_id": 12,
+  "last_link_id": 10,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Note",
+      "pos": [-900, -420],
+      "size": [620, 160],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "Note",
+        "text": "Screenshot demo workflow. This file is arranged for documentation screenshots, not production rendering. Zoom into one group, take a screenshot, then use docs/annotated-screenshot-prompt.md to add numbered callouts."
+      },
+      "widgets_values": [
+        "Screenshot demo workflow. This file is arranged for documentation screenshots, not production rendering. Zoom into one group, take a screenshot, then use docs/annotated-screenshot-prompt.md to add numbered callouts."
+      ],
+      "color": "#243447",
+      "bgcolor": "#35516b"
+    },
+    {
+      "id": 2,
+      "type": "PromptManagerUnifiedT2ISourceV2",
+      "pos": [-900, -170],
+      "size": [390, 820],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {"name": "prefix", "type": "COMBO", "widget": {"name": "prefix"}, "link": null},
+        {"name": "role_1", "type": "COMBO", "widget": {"name": "role_1"}, "link": null},
+        {"name": "outfit_1", "type": "COMBO", "widget": {"name": "outfit_1"}, "link": null},
+        {"name": "role_2", "type": "COMBO", "widget": {"name": "role_2"}, "link": null},
+        {"name": "outfit_2", "type": "COMBO", "widget": {"name": "outfit_2"}, "link": null},
+        {"name": "role_3", "type": "COMBO", "widget": {"name": "role_3"}, "link": null},
+        {"name": "outfit_3", "type": "COMBO", "widget": {"name": "outfit_3"}, "link": null},
+        {"name": "picker_appearance", "type": "COMBO", "widget": {"name": "picker_appearance"}, "link": null},
+        {"name": "picker_pose", "type": "COMBO", "widget": {"name": "picker_pose"}, "link": null},
+        {"name": "picker_scene", "type": "COMBO", "widget": {"name": "picker_scene"}, "link": null},
+        {"name": "picker_camera", "type": "COMBO", "widget": {"name": "picker_camera"}, "link": null},
+        {"name": "picker_prop", "type": "COMBO", "widget": {"name": "picker_prop"}, "link": null},
+        {"name": "picker_clothing", "type": "COMBO", "widget": {"name": "picker_clothing"}, "link": null},
+        {"name": "picker_lighting", "type": "COMBO", "widget": {"name": "picker_lighting"}, "link": null},
+        {"name": "additions", "type": "STRING", "widget": {"name": "additions"}, "link": null},
+        {"name": "manual_prompt", "type": "STRING", "widget": {"name": "manual_prompt"}, "link": null},
+        {"name": "selected_terms_preview", "type": "STRING", "widget": {"name": "selected_terms_preview"}, "link": null},
+        {"name": "prompt_preview", "type": "STRING", "widget": {"name": "prompt_preview"}, "link": null},
+        {"name": "seed", "type": "INT", "widget": {"name": "seed"}, "link": null}
+      ],
+      "outputs": [
+        {"name": "positive", "type": "STRING", "links": [1]},
+        {"name": "library_path", "type": "STRING", "links": null}
+      ],
+      "title": "1. Prompt Library Panel",
+      "properties": {"Node name for S&R": "PromptManagerUnifiedT2ISourceV2"},
+      "widgets_values": [
+        "illustration quality",
+        "Explorer",
+        "(first outfit)",
+        "(none)",
+        "(first outfit)",
+        "(none)",
+        "(first outfit)",
+        "(add appearance)",
+        "(add pose)",
+        "(add scene)",
+        "(add camera)",
+        "(add prop)",
+        "(add clothing)",
+        "(add lighting)",
+        "scene: Old Observatory\npose: Looking Over Map",
+        "warm light, clean composition",
+        "",
+        "",
+        0
+      ],
+      "color": "#223322",
+      "bgcolor": "#335533"
+    },
+    {
+      "id": 3,
+      "type": "CLIPTextEncode",
+      "pos": [-380, -150],
+      "size": [330, 120],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {"name": "clip", "type": "CLIP", "link": 5},
+        {"name": "text", "type": "STRING", "widget": {"name": "text"}, "link": 1}
+      ],
+      "outputs": [
+        {"name": "CONDITIONING", "type": "CONDITIONING", "links": [7]}
+      ],
+      "title": "2. Positive CLIPTextEncode",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "widgets_values": [""]
+    },
+    {
+      "id": 4,
+      "type": "PromptManagerNegativeSource",
+      "pos": [-900, 760],
+      "size": [360, 140],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {"name": "preset", "type": "COMBO", "widget": {"name": "preset"}, "link": null},
+        {"name": "negative_terms", "type": "STRING", "widget": {"name": "negative_terms"}, "link": null}
+      ],
+      "outputs": [
+        {"name": "STRING", "type": "STRING", "links": [2]}
+      ],
+      "title": "3. Negative Prompt Source",
+      "properties": {"Node name for S&R": "PromptManagerNegativeSource"},
+      "widgets_values": ["standard", ""],
+      "color": "#332222",
+      "bgcolor": "#553333"
+    },
+    {
+      "id": 5,
+      "type": "CLIPTextEncode",
+      "pos": [-380, 760],
+      "size": [330, 120],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {"name": "clip", "type": "CLIP", "link": 6},
+        {"name": "text", "type": "STRING", "widget": {"name": "text"}, "link": 2}
+      ],
+      "outputs": [
+        {"name": "CONDITIONING", "type": "CONDITIONING", "links": [8]}
+      ],
+      "title": "4. Negative CLIPTextEncode",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "widgets_values": [""]
+    },
+    {
+      "id": 6,
+      "type": "CheckpointLoaderSimple",
+      "pos": [-380, 170],
+      "size": [320, 120],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {"name": "ckpt_name", "type": "COMBO", "widget": {"name": "ckpt_name"}, "link": null}
+      ],
+      "outputs": [
+        {"name": "MODEL", "type": "MODEL", "links": [3]},
+        {"name": "CLIP", "type": "CLIP", "links": [5, 6]},
+        {"name": "VAE", "type": "VAE", "links": [9]}
+      ],
+      "title": "5. Normal Checkpoint Loader",
+      "properties": {"Node name for S&R": "CheckpointLoaderSimple"},
+      "widgets_values": ["choose-a-checkpoint"]
+    },
+    {
+      "id": 7,
+      "type": "PromptManagerLoRASwitchboard",
+      "pos": [60, 40],
+      "size": [420, 980],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 3},
+        {"name": "clip", "type": "CLIP", "link": null},
+        {"name": "master_enabled", "type": "BOOLEAN", "widget": {"name": "master_enabled"}, "link": null},
+        {"name": "tag_name_mode", "type": "COMBO", "widget": {"name": "tag_name_mode"}, "link": null},
+        {"name": "separator", "type": "STRING", "widget": {"name": "separator"}, "link": null},
+        {"name": "lora_1_enabled", "type": "BOOLEAN", "widget": {"name": "lora_1_enabled"}, "link": null},
+        {"name": "lora_1_name", "type": "COMBO", "widget": {"name": "lora_1_name"}, "link": null},
+        {"name": "lora_1_strength_model", "type": "FLOAT", "widget": {"name": "lora_1_strength_model"}, "link": null},
+        {"name": "lora_1_strength_clip", "type": "FLOAT", "widget": {"name": "lora_1_strength_clip"}, "link": null},
+        {"name": "positive_prompt", "type": "STRING", "widget": {"name": "positive_prompt"}, "link": null}
+      ],
+      "outputs": [
+        {"name": "model", "type": "MODEL", "links": [4]},
+        {"name": "clip", "type": "CLIP", "links": null},
+        {"name": "lora_tags", "type": "STRING", "links": null},
+        {"name": "positive_with_loras", "type": "STRING", "links": null},
+        {"name": "summary", "type": "STRING", "links": null}
+      ],
+      "title": "6. LoRA Switchboard (screenshot focus)",
+      "properties": {"Node name for S&R": "PromptManagerLoRASwitchboard"},
+      "widgets_values": [
+        true,
+        "relative_with_ext",
+        ", ",
+        true,
+        "(none)",
+        0.6,
+        0.6,
+        ""
+      ],
+      "color": "#32243a",
+      "bgcolor": "#4d365a"
+    },
+    {
+      "id": 8,
+      "type": "PromptAspectLatentRouter",
+      "pos": [610, -160],
+      "size": [330, 160],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {"name": "string", "type": "STRING", "widget": {"name": "string"}, "link": null},
+        {"name": "default_aspect", "type": "COMBO", "widget": {"name": "default_aspect"}, "link": null},
+        {"name": "batch_size", "type": "INT", "widget": {"name": "batch_size"}, "link": null}
+      ],
+      "outputs": [
+        {"name": "LATENT", "type": "LATENT", "links": [9]},
+        {"name": "STRING", "type": "STRING", "links": null}
+      ],
+      "title": "7. Aspect Router",
+      "properties": {"Node name for S&R": "PromptAspectLatentRouter"},
+      "widgets_values": ["[portrait] prompt text here", "landscape", 1],
+      "color": "#2c2c24",
+      "bgcolor": "#55533a"
+    },
+    {
+      "id": 9,
+      "type": "KSampler",
+      "pos": [1030, 140],
+      "size": [330, 330],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 4},
+        {"name": "positive", "type": "CONDITIONING", "link": 7},
+        {"name": "negative", "type": "CONDITIONING", "link": 8},
+        {"name": "latent_image", "type": "LATENT", "link": 9},
+        {"name": "seed", "type": "INT", "widget": {"name": "seed"}, "link": null},
+        {"name": "steps", "type": "INT", "widget": {"name": "steps"}, "link": null},
+        {"name": "cfg", "type": "FLOAT", "widget": {"name": "cfg"}, "link": null},
+        {"name": "sampler_name", "type": "COMBO", "widget": {"name": "sampler_name"}, "link": null},
+        {"name": "scheduler", "type": "COMBO", "widget": {"name": "scheduler"}, "link": null},
+        {"name": "denoise", "type": "FLOAT", "widget": {"name": "denoise"}, "link": null}
+      ],
+      "outputs": [
+        {"name": "LATENT", "type": "LATENT", "links": [10]}
+      ],
+      "title": "8. Normal Sampler",
+      "properties": {"Node name for S&R": "KSampler"},
+      "widgets_values": [1, "fixed", 20, 7, "euler", "normal", 1]
+    },
+    {
+      "id": 10,
+      "type": "VAEDecode",
+      "pos": [1450, 180],
+      "size": [230, 80],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 10},
+        {"name": "vae", "type": "VAE", "link": 9}
+      ],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": []}
+      ],
+      "title": "9. Decode",
+      "properties": {"Node name for S&R": "VAEDecode"},
+      "widgets_values": []
+    },
+    {
+      "id": 11,
+      "type": "Note",
+      "pos": [600, -420],
+      "size": [520, 170],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "Note",
+        "text": "Screenshot tip: zoom into one group at a time. For absolute beginners, screenshot the Prompt Library Panel first. For LoRA users, screenshot the LoRA Switchboard separately."
+      },
+      "widgets_values": [
+        "Screenshot tip: zoom into one group at a time. For absolute beginners, screenshot the Prompt Library Panel first. For LoRA users, screenshot the LoRA Switchboard separately."
+      ],
+      "color": "#443622",
+      "bgcolor": "#665133"
+    },
+    {
+      "id": 12,
+      "type": "Note",
+      "pos": [60, 1060],
+      "size": [610, 130],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "Note",
+        "text": "This demo intentionally uses placeholder model and LoRA names. It is for screenshots and teaching layout. Replace model and LoRA choices only if you want to run it."
+      },
+      "widgets_values": [
+        "This demo intentionally uses placeholder model and LoRA names. It is for screenshots and teaching layout. Replace model and LoRA choices only if you want to run it."
+      ],
+      "color": "#442222",
+      "bgcolor": "#663333"
+    }
+  ],
+  "links": [
+    [1, 2, 0, 3, 1, "STRING"],
+    [2, 4, 0, 5, 1, "STRING"],
+    [3, 6, 0, 7, 0, "MODEL"],
+    [4, 7, 0, 9, 0, "MODEL"],
+    [5, 6, 1, 3, 0, "CLIP"],
+    [6, 6, 1, 5, 0, "CLIP"],
+    [7, 3, 0, 9, 1, "CONDITIONING"],
+    [8, 5, 0, 9, 2, "CONDITIONING"],
+    [9, 8, 0, 9, 3, "LATENT"],
+    [10, 9, 0, 10, 0, "LATENT"]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Beginner prompt composition",
+      "bounding": [-930, -220, 930, 930],
+      "color": "#3f9e64",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "LoRA and generation path",
+      "bounding": [20, -20, 1680, 1240],
+      "color": "#6f4d8f",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "Aspect routing",
+      "bounding": [570, -220, 410, 250],
+      "color": "#8a7f2b",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.82,
+      "offset": [1010, 540]
+    },
+    "frontendVersion": "1.42.15"
+  },
+  "version": 0.4
+}
